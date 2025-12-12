@@ -1,0 +1,38 @@
+﻿@using TpTodo.ViewModels
+@model TodoAddVM
+
+<h2>Edit Todo</h2>
+
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+    @Html.ValidationSummary()
+
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+        <label asp-for="Libelle"></label>
+        <input asp-for="Libelle" class="form-control" />
+        <span asp-validation-for="Libelle" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Description"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="DateLimite"></label>
+        <input asp-for="DateLimite" type="date" class="form-control" />
+        <span asp-validation-for="DateLimite" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>State</label><br />
+
+        <input type="radio" asp-for="State" value="0" /> Todo
+        <input type="radio" asp-for="State" value="1" /> Doing
+        <input type="radio" asp-for="State" value="2" /> Done
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+</form>
